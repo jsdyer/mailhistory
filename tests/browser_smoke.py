@@ -48,6 +48,31 @@ def main():
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                     page.screenshot(path=str(screenshots / f"{width}.png"),full_page=True)
                     assert '500' in page.inner_text('#summary')
+                    page.click('#rollJump')
+                    assert '#compare=yahoo-launch,hot-before&scene=roll' in page.url
+                    page.reload()
+                    page.wait_for_selector('body[data-ready=true]')
+                    assert '8 of 24' in page.inner_text('#sheets')
+                    assert '5 of 24' in page.inner_text('#sheets')
+                    assert page.locator('.film .fits').count()==13
+                    page.fill('#photo','0')
+                    assert page.is_disabled('#apply')
+                    page.fill('#photo','1500')
+                    assert '0 of 24' in page.inner_text('#sheets')
+                    page.click('#tryFile')
+                    assert page.input_value('#file')=='1.5'
+                    page.click('[data-photo="250"]')
+                    page.click('#apply')
+                    assert page.inner_text('#estimatea')=='8 messages'
+                    page.click('#dsl')
+                    assert page.inner_text('#valueb')=='10 MB'
+                    page.click('#japan')
+                    assert page.inner_text('#valueb')=='100 MB'
+                    page.fill('#file','37')
+                    assert page.locator('#limits .limit:last-child strong').inner_text()=='Over limit'
+                    page.uncheck('#encoded')
+                    assert page.locator('#limits .limit:last-child strong').inner_text()=='Below limit'
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                     page.click('#shared')
                     page.fill('#reserve','7')
                     assert '8 GB' in page.inner_text('#valueb')

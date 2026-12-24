@@ -13,11 +13,24 @@ export function capacity(mb,kb){
 }
 export const encodedBytes=bytes=>Math.ceil(bytes/3)*4
 export const maxBytes=r=>r.amount*(r.unit==='MiB'?1048576:1e6)
-export function evaluate(row,bytes,encoding){
-  const used=encoding&&row.scope==='Whole incoming message'?encodedBytes(bytes):bytes
+export function evaluate(row,bytes,encoding,extra=0){
+  const used=encoding&&row.scope==='Whole incoming message'?messageBytes(bytes,extra).total:bytes
   return used>maxBytes(row)?'Over limit':used===maxBytes(row)?'At limit':'Below limit'
 }
 export function select(data,q,provider,tier){
   return data.filter(r=>(!provider||r.provider===provider)&&(!tier||tier===r.tier)&&
    [r.date,r.note,r.title,r.provider].join(' ').toLowerCase().includes(q.trim().toLowerCase()))
+}
+
+// RFC 2045 §6.8. The final separator, if present, belongs in the allowance.
+export function messageBytes(bytes,extra=0){
+  const base64=encodedBytes(bytes)
+  const breaks=2*Math.max(0,Math.ceil(base64/76)-1)
+  return {bytes,base64,breaks,extra,total:base64+breaks+extra}
+}
+export function photoFit(mb,total,photos){
+  if(mb===null||total<=0)return null
+  const room=Math.round(mb*1e6)
+  const count=Math.min(photos,Math.floor(room/total))
+  return {count,remaining:room-count*total,shortage:Math.max(0,photos*total-room)}
 }

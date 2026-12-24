@@ -17,9 +17,9 @@
 <main id="main">
 <section id="compare">
 <div class="lead">
-<div><div class="eyebrow">From the webmail archives · 2004–2021</div>
+<div><div class="eyebrow">From the webmail archives · 1997–2021</div>
 <h1>Would your inbox<br>fit in <em>2004?</em></h1>
-<p class="intro">Start with the old Hotmail limit and Gmail’s launch offer. Change the message size, choose a different plan or see how much space your photos would leave for mail.</p>
+<p class="intro">Compare Hotmail with Gmail at launch, or go back to Yahoo’s 3 MB mailbox. <a id="rollJump" href="#roll">Try sending a roll of holiday photos</a> one at a time.</p>
 {{COMMITMENTS}}</div>
 <svg class="postmark" viewBox="0 0 328 198" aria-hidden="true">
 <g transform="rotate(-9 173 91)" stroke="#203875" stroke-width="3">
@@ -38,7 +38,7 @@
 <div class="window">
 <div class="bar"><span>Inbox comparison</span><a id="perma" href="#compare">Link to these plans</a></div>
 <div class="inset">
-<div class="tools"><button id="reset">Gmail launch</button><button id="upgrade">Hotmail upgrade</button><button id="shared">Shared Gmail space</button><button id="fast">Fastmail growth</button></div>
+<div class="tools"><button id="reset">Gmail launch</button><button id="yahoo">Yahoo! Mail 1997</button><button id="dsl">DSL in 2002</button><button id="japan">Yahoo! Japan</button><button id="upgrade">Hotmail upgrade</button><button id="shared">Shared Gmail space</button><button id="fast">Fastmail growth</button></div>
 <div class="two">
 <section class="panel"><label>Mailbox A<select id="a"></select></label>
 <h2 id="titlea"></h2><div class="volume" id="valuea"></div>
@@ -60,19 +60,38 @@
 <p class="explain">The longer bar represents the larger available quota. Both bars use the same linear scale. Counts assume identical stored messages in empty mailboxes. A storage estimate cannot establish the maximum size of one email.</p>
 </div></div>
 </section>
-<section id="attachments"><div class="eyebrow">02 / File size</div>
+<section id="roll" tabindex="-1">
+<div class="eyebrow">02 / Holiday photos</div>
+<h2>How much of the roll would fit?</h2>
+<p class="explain">Imagine sending one scanned photo per email. Each numbered frame is a separate message. Filled frames fit in the selected empty mailbox, assuming it stores the full encoded email.</p>
+<div class="window">
+<div class="bar"><span>Photo contact sheet</span><a id="rollLink" href="#roll">Link to example</a></div>
+<div class="inset">
+<div class="tools"><button id="firstRoll">1997 Yahoo vs old Hotmail</button><button id="dslRoll">Two DSL addresses</button><button id="choosePlans">Change mailboxes ↑</button></div>
+<div class="inputs">
+<label>Photo size in kB<input type="number" id="photo" step="any" min="0.001" max="1000000"></label>
+<label>Text and headers in kB<input type="number" id="overhead" min="0" max="100000" step="any"></label>
+<div class="tools"><button data-photo="50">50 kB</button><button data-photo="250">250 kB</button><button data-photo="1500">1.5 MB</button></div>
+</div>
+<div id="math" role="status"></div>
+<div class="two" id="sheets" aria-live="polite"></div>
+<p class="explain" id="rollTotal"></p>
+<div class="tools"><button id="apply">Use this email size in the inbox comparison ↑</button><button id="tryFile">Check one photo against file limits ↓</button></div>
+<p class="explain">These are sample sizes. Servers can store mail differently and apply separate delivery limits. Example links reopen the chosen plans with the default photo settings and no shared space used.</p>
+</div></div></section>
+<section id="attachments"><div class="eyebrow">03 / File size</div>
 <h2>Could you attach it?</h2>
 <p class="explain">Try one file against the published thresholds. Some limits apply to attachments while others cover the entire email. The two Gmail rows illustrate why direction matters.</p>
 <div class="inputs"><label>Original file size in MB<input id="file" type="number" value="12" step="any" min="0.000001" max="1000000"></label>
-<label class="check"><input id="encoded" type="checkbox" checked> Estimate Base64 overhead for message limits</label></div>
+<label>Text and headers in kB<input id="extra" type="number" min="0" max="100000" step="any" value="2"></label><label class="check"><input id="encoded" type="checkbox" checked> Estimate encoded message size</label></div>
 <p id="fileStatus" class="explain" role="status"></p>
 <div id="limits"></div>
 <details><summary>How the calculations work</summary>
 <p>Mailbox storage uses 1 GB = 1,000 MB and 1 MB = 1,000 kB. Divide the remaining kB by the assumed stored size of one message and round down. Reserved space applies only to the shared 2013 plan. A 15 GB pool with 7 GB of photos and files leaves 8 GB for mail.</p>
-<p>The 2005 Fastmail announcement explicitly specifies MiB, or 1,048,576 bytes. Other thresholds use decimal MB. We compare raw bytes for attachment limits. For whole messages, Base64 encoding uses four bytes for every three bytes of the file, rounding up to a complete block. The estimate excludes line breaks, mail headers, other attachments and body text. A value under the threshold cannot guarantee delivery.</p>
+<p>The 2005 Fastmail announcement explicitly specifies MiB, or 1,048,576 bytes. Other thresholds use decimal MB. We compare raw bytes for attachment limits. For whole messages we estimate MIME Base64 with four characters per three file bytes, rounding up to a full block. We add a two-byte line break between groups of 76 characters. Your text and header allowance covers everything else, including any final line ending and multipart boundaries. Turning off the estimate tests the raw file alone. See <a href="https://www.rfc-editor.org/rfc/rfc2045.html#section-6.8">RFC 2045 §6.8</a>. No size check guarantees delivery.</p>
 </details></section>
 <section id="archive">
-<div class="eyebrow">03 / Provider archive</div><h2>Find a mailbox</h2>
+<div class="eyebrow">04 / Provider archive</div><h2>Find a mailbox</h2>
 <p class="explain">Filter historical offers and choose which side to replace. Dates refer to provider posts. Some rows describe an old limit in the same post that announces its replacement.</p>
 <div class="filters"><label>Search names or notes<input type="search" id="query" placeholder="Try Guest or Hotmail" autocomplete="off"></label><label>Provider<select id="provider"></select></label><label>Plan type<select id="tier"></select></label><button id="clear">Clear</button></div>
 <div class="line"><strong id="count" role="status"></strong><button id="csv">Download list ↓</button></div>
@@ -80,7 +99,7 @@
 </section>
 <!-- common-use-links -->
 <section><h2>About this edition</h2>
-<p class="explain">Reviewed December 23, 2026. This selection captures historical announcements. It does not describe today’s account terms. Availability varied by country, plan and rollout. The file sizes you enter stay in the tab. Page links carry only public plan IDs. Following a source link opens the provider’s website.</p>
+<p class="explain">Reviewed December 23, 2026. This selection captures historical announcements. It does not describe today’s account terms. Availability varied by country, plan and rollout. The file sizes you enter stay in the tab. Page links carry only public plan IDs and the selected example. References open on provider or archive sites.</p>
 <div class="tools"><a href="./quotas.json">Open the data</a><a href="https://coolcode.ca/webhistory/">Web History</a><a href="https://coolcode.ca/freenet-echo/">FreeNet Echo</a><a href="https://coolcode.ca/internetgraveyard/">Internet Graveyard</a></div></section>
 <noscript>Turn on JavaScript to compare plans or open the data directly.</noscript>
 </main><footer class="site-end"><a href="{{SOURCE_URL}}">View code and methods</a>{{ISSUE_LINK}}</footer></body></html>

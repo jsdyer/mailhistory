@@ -1,5 +1,5 @@
 import {$,el,link,format,date,optionList,filterList,choose,download,setHash} from './ui.mjs'
-import {amount,available,capacity,encodedBytes,evaluate,select} from './model.mjs'
+import {amount,available,capacity,messageBytes,photoFit,evaluate,select} from './model.mjs'
 const d=await fetch('./quotas.json').then(r=>r.json())
 const rows=d.records.slice().sort((a,b)=>a.date.localeCompare(b.date))
 const volume=n=>n===null?'—':n>=1000?format(n/1000,6)+' GB':format(n,6)+' MB'
@@ -27,8 +27,9 @@ function calculate(){
     summary=title(pair[x])+' has '+format(mb[x]/mb[y],3)+' times as much available space as '+title(pair[y])+'.'
   }
   $('summary').textContent=summary
+  drawRoll(mb)
 }
-function compare(ids,fromRow=false){
+function compare(ids,fromRow=false,roll=false){
   const selected=choose(ids,rows,d.pair)
   pair=selected.map(id=>rows.find(r=>r.id===id))
   const shared=pair.find(r=>r.shared)
@@ -44,7 +45,8 @@ function compare(ids,fromRow=false){
   }
   const hash='compare='+selected.join(',')
   $('perma').href='#'+hash
-  setHash(hash)
+  $('rollLink').href='#'+hash+'&scene=roll'
+  setHash(hash+(roll?'&scene=roll':''))
   calculate()
   if(fromRow){$('compare').scrollIntoView({block:'start'});$('a').focus({preventScroll:true})}
 }
@@ -60,22 +62,94 @@ $('reset').onclick=()=>{$('size').value=50;$('reserve').value=0;compare(d.pair)}
 $('shared').onclick=()=>{$('reserve').value=7;compare(['gmail-ten','gmail-pool'])}
 $('upgrade').onclick=()=>compare(['hot-before','hot-upgrade'])
 $('fast').onclick=()=>compare(['fast-enh04','fast-enh13'])
+const yahoo=['yahoo-launch','hot-before']
+const dsl=['sbc-main','sbc-family']
+$('yahoo').onclick=()=>compare(yahoo)
+$('dsl').onclick=()=>compare(dsl)
+$('japan').onclick=()=>compare(['jp-free-before','jp-free'])
+function go(id){
+  $(id).scrollIntoView({block:'center'})
+  $(id).focus({preventScroll:true})
+}
+function photoMessage(){
+  const kb=amount($('photo').value,.001,1e6)
+  const extra=amount($('overhead').value,0,1e5)
+  return kb===null||extra===null?null:messageBytes(Math.round(kb*1000),Math.round(extra*1000))
+}
+function drawRoll(mb){
+  const m=photoMessage()
+  const count=d.roll.photos
+  $('apply').disabled=$('tryFile').disabled=!m
+  $('sheets').replaceChildren()
+  $('rollTotal').textContent=''
+  if(!m){
+    $('math').textContent='Enter a photo size from 0.001 to 1,000,000 kB and an allowance from 0 to 100,000 kB.'
+    return
+  }
+  $('math').replaceChildren(
+    el('strong',format(m.bytes)+' photo bytes → '+format(m.total)+' bytes per email'),
+    el('small',format(m.base64)+' Base64 bytes + '+format(m.breaks)+' for line breaks + '+format(m.extra)+' for text and headers')
+  )
+  pair.forEach((r,i)=>{
+    const fit=photoFit(mb[i],m.total,count)
+    const panel=el('article',undefined,'panel')
+    panel.append(el('h3',title(r)),link(date(r.date)+' · '+volume(mb[i])+' available',r.source))
+    if(fit){
+      const film=el('div',undefined,'film')
+      film.setAttribute('aria-hidden','true')
+      for(let j=0;j<count;j++)film.append(el('span',String(j+1).padStart(2,'0'),j<fit.count?'fits':''))
+      const room=fit.shortage?format(fit.shortage)+' more bytes needed for the full roll.':format(fit.remaining)+' bytes left after the full roll.'
+      panel.append(el('strong',fit.count+' of '+count+' photos fit'),film,el('p',room,'explain'))
+    }else panel.append(el('p','Check your shared space above.'))
+    $('sheets').append(panel)
+  })
+  $('rollTotal').textContent='The full roll takes '+format(m.total*count/1e6,6)+' MB in '+count+' separate emails.'
+}
+function showRoll(ids){
+  compare(ids,false,true)
+  $('roll').scrollIntoView()
+  $('roll').focus({preventScroll:true})
+}
+$('rollJump').onclick=e=>{e.preventDefault();showRoll(yahoo)}
+$('firstRoll').onclick=()=>showRoll(yahoo)
+$('dslRoll').onclick=()=>showRoll(dsl)
+$('choosePlans').onclick=()=>go('a')
+$('photo').oninput=$('overhead').oninput=calculate
+for(const b of document.querySelectorAll('[data-photo]')){
+  b.onclick=()=>{$('photo').value=b.dataset.photo;calculate()}
+}
+$('apply').onclick=()=>{
+  $('size').value=photoMessage().total/1000
+  calculate()
+  go('size')
+}
+$('tryFile').onclick=()=>{
+  $('file').value=photoMessage().bytes/1e6
+  $('extra').value=photoMessage().extra/1000
+  $('encoded').checked=true
+  check()
+  go('file')
+}
 function check(){
   const file=amount($('file').value,.000001,1e6)
   const bytes=Math.round(file*1e6)
   const encode=$('encoded').checked
-  $('fileStatus').textContent=file===null?'Enter a file size between one byte and 1,000,000 MB.':
-    'Raw file '+format(bytes)+' bytes · '+(encode?'Base64 estimate '+format(encodedBytes(bytes))+' bytes':'Using raw size only')+'. No headers or other message content included.'
+  $('extra').disabled=!encode
+  const headers=encode?amount($('extra').value,0,1e5):0
+  const valid=file!==null&&headers!==null
+  const extra=Math.round(headers*1000)
+  $('fileStatus').textContent=!valid?'Check the file size (one byte to 1,000,000 MB) and text allowance (0 to 100,000 kB).':
+    'Raw file '+format(bytes)+' bytes · '+(encode?'Encoded email estimate '+format(messageBytes(bytes,extra).total)+' bytes including line breaks and the allowance. Only the whole-message row uses this size.':'Using raw size only.')
   $('limits').replaceChildren(...d.attachments.map(r=>{
     const div=el('div',undefined,'limit')
     const brand=el('span',r.scope)
     brand.prepend(el('b',r.title))
-    const verdict=file===null?'Check size':evaluate(r,bytes,encode)
+    const verdict=!valid?'Check size':evaluate(r,bytes,encode,extra)
     div.append(brand,el('span',r.amount+' '+r.unit),link(date(r.date),r.source),el('strong',verdict,verdict==='Below limit'?'below':'over'))
     return div
   }))
 }
-$('file').oninput=$('encoded').onchange=check
+$('file').oninput=$('extra').oninput=$('encoded').onchange=check
 filterList($('provider'),rows.map(r=>r.provider),'Every provider')
 filterList($('tier'),rows.map(r=>r.tier),'Every type')
 function list(){
@@ -100,7 +174,17 @@ function list(){
 }
 $('query').oninput=$('provider').onchange=$('tier').onchange=list
 $('clear').onclick=()=>{$('query').value=$('provider').value=$('tier').value='';list()}
-function route(){compare(new URLSearchParams(location.hash.slice(1)).get('compare')?.split(','))}
+function route(){
+  const params=new URLSearchParams(location.hash.slice(1))
+  const ids=params.get('compare')?.split(',')
+  if(!pair||params.get('scene')==='roll'){
+    $('photo').value=d.roll.photoKB
+    $('overhead').value=d.roll.extraKB
+    $('reserve').value=0
+  }
+  if(params.get('scene')==='roll')showRoll(ids)
+  else compare(ids)
+}
 window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#compare='))route()})
 route();list();check()
 document.body.dataset.ready='true'

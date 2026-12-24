@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {available,capacity,encodedBytes,evaluate,amount,select} from '../web/model.mjs'
+import {messageBytes,photoFit,available,capacity,encodedBytes,evaluate,amount,select} from '../web/model.mjs'
 test('decimal capacity and shared reserve',()=>{
  assert.equal(capacity(2,50),40)
  assert.equal(capacity(1000,50),20000)
@@ -24,4 +24,25 @@ test('new provider can be found in notes and filtered by tier',()=>{
  const row={provider:'Example',tier:'Paid',note:'Expanded plan'}
  assert.deepEqual(select([row],'expand','Example','Paid'),[row])
  assert.deepEqual(select([row],'expand','Example','Free'),[])
+})
+test('MIME padding, wrapping, and non-file content',()=>{
+  assert.equal(messageBytes(1).total,4)
+  assert.equal(messageBytes(57).total,76)
+  assert.equal(messageBytes(58).total,82)
+  assert.equal(messageBytes(114,2000).total,2154)
+  const r={unit:'MB',amount:50,scope:'Whole incoming message'}
+  assert.equal(evaluate(r,37000000,true),'Over limit')
+  assert.equal(evaluate(r,37000000,false),'Below limit')
+  assert.equal(evaluate(r,1,true,49999996),'At limit')
+  assert.equal(evaluate({...r,scope:'Attachment'},1,true,50000000),'Below limit')
+})
+test('roll of separate emails, including full and empty inboxes',()=>{
+  const m=messageBytes(250000,2000)
+  assert.equal(m.total,344106)
+  assert.equal(photoFit(3,m.total,24).count,8)
+  assert.equal(photoFit(2,m.total,24).count,5)
+  assert.equal(photoFit(25,m.total,24).count,24)
+  assert.equal(photoFit(null,m.total,24),null)
+  assert.deepEqual(photoFit(0,5,10),{count:0,remaining:0,shortage:50})
+  assert.deepEqual(photoFit(1,250000,4),{count:4,remaining:0,shortage:0})
 })

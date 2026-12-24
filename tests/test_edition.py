@@ -15,7 +15,11 @@ class TestRecords(unittest.TestCase):
             self.assertLessEqual(datetime.date.fromisoformat(r['date']),cutoff)
         for value in d['pair']:
             self.assertIn(value,{r['id'] for r in d['records']})
-        self.assertEqual(len(d['records']),21)
-        self.assertEqual(len(d['attachments']),7)
+        self.assertEqual(len(d['records']),30)
+        self.assertEqual(len(d['attachments']),9)
         self.assertTrue(all(r['mb']>0 for r in d['records']))
         self.assertTrue(all(r['unit'] in ('MB','MiB') for r in d['attachments']))
+        by_id={r['id']:r['mb'] for r in d['records']}
+        self.assertEqual([by_id[k] for k in ('yahoo-launch','sbc-main','sbc-family')],[3,25,10])
+        self.assertEqual([by_id[k] for k in ('jp-free','jp-premium','jp-bb')],[100,500,2000])
+        self.assertTrue(0<d['roll']['photos']<=100)

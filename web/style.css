@@ -84,3 +84,16 @@ input[type=checkbox]{width:17px;height:17px;vertical-align:-3px}
 @media(max-width:870px){.inputs label{flex-grow:1}.record,.limit{grid-template-columns:1.5fr 1fr}.record .tools{justify-content:flex-start}.lead{grid-template-columns:1fr 23%}}
 @media(max-width:720px){.lead{display:block;position:relative;padding:17px 0}.postmark{position:absolute;right:3px;top:44px;width:24%}.lead h1{font-size:clamp(2.0rem,7vw,2.7rem)}.bar{padding:9px;font-size:.88rem}.bar a{font-size:.78rem}.inset{padding:10px}.panel{padding:12px}.panel h2{margin-top:10px;font-size:1.13rem}.track{margin:6px 0;height:14px}.panel p{font-size:.85rem}.inputs{gap:8px}.filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.filters label:first-child,.filters button{grid-column:span 2}.filters select{padding:9px 4px}.record,.limit{grid-template-columns:1.3fr 1fr;padding:11px;gap:9px}.record .tools{gap:4px}.record button{padding:7px}.limit strong{min-width:0}.window{box-shadow:3px 4px #20387526}.limit span,.record span{font-size:.85rem}.record b,.limit b{font-size:.92rem}.explain{margin-top:7px}}
 @media(max-width:378px){.postmark{display:none}.record .tools{grid-column:span 2}.record .tools button{flex:1}.record,.limit{grid-template-columns:1fr 1fr}.inputs .tools button{padding:7px}.bar{flex-wrap:wrap}.record b,.limit b{overflow-wrap:anywhere}}
+#roll:focus{outline:none}
+#roll .window{margin-top:18px}
+#roll .inputs label,#attachments .inputs label:not(.check){flex:1 1 190px}
+#math{margin:16px 0 12px;background:#fff1c7;padding:12px 14px;border-left:5px solid #bd6e25;font-variant-numeric:tabular-nums}
+#math strong{display:block}
+#math small{display:block;margin-top:4px}
+#sheets .panel{padding:14px}
+#sheets h3{font-size:1.14rem}
+#sheets strong{display:block;font-size:1.48rem;color:var(--fill);letter-spacing:-.035em}
+.film{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;background:#1e2e50;border-radius:5px;padding:9px;margin:8px 0}
+.film span{background:#f7f7ed;border:1px dashed #6c7992;color:#475778;font:600 14px/2.2 ui-monospace,monospace;text-align:center;border-radius:2px}
+.film .fits{background:var(--fill);color:white;border:1px solid white}
+@media(max-width:490px){.film{grid-template-columns:repeat(6,minmax(0,1fr))}#sheets .panel{padding:10px}}

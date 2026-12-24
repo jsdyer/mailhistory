@@ -6,6 +6,105 @@
   ],
   "records": [
     {
+      "id": "yahoo-launch",
+      "date": "1997-10-08",
+      "provider": "Yahoo! Mail",
+      "title": "Launch",
+      "tier": "Free",
+      "mb": 3,
+      "shared": false,
+      "source": "https://www.newmediawire.com/news/yahoo-expands-community-services-with-free-e-mail-3062567",
+      "note": "Built on RocketMail, the free service promised a warning when your mailbox got close to 3 MB. Yahoo’s launch release is archived on NewMediaWire."
+    },
+    {
+      "id": "sbc-main",
+      "date": "2002-09-13",
+      "provider": "SBC Yahoo!",
+      "title": "DSL primary",
+      "tier": "ISP bundle",
+      "mb": 25,
+      "shared": false,
+      "source": "https://www.newmediawire.com/news/sbc-and-yahoo-unveil-sbc-yahoo-dsl-internet-service-built-for-broadband-3067984",
+      "note": "The US broadband package gave the main account 25 MB. Each additional address had its own smaller mailbox."
+    },
+    {
+      "id": "sbc-family",
+      "date": "2002-09-13",
+      "provider": "SBC Yahoo!",
+      "title": "DSL sub-account",
+      "tier": "ISP bundle",
+      "mb": 10,
+      "shared": false,
+      "source": "https://www.newmediawire.com/news/sbc-and-yahoo-unveil-sbc-yahoo-dsl-internet-service-built-for-broadband-3067984",
+      "note": "The package included ten sub-accounts with 10 MB each. This figure is for one of those addresses."
+    },
+    {
+      "id": "jp-free-before",
+      "date": "2004-10-14",
+      "provider": "Yahoo! Japan",
+      "title": "Free · Earlier",
+      "tier": "Free",
+      "mb": 25,
+      "shared": false,
+      "source": "https://www.lycorp.co.jp/news/archive/Y/ja/ja20041014_A.pdf",
+      "note": "The Japanese announcement lists the earlier Free allowance alongside the new one. The date identifies the release, not the start of the old offer."
+    },
+    {
+      "id": "jp-free",
+      "date": "2004-10-14",
+      "provider": "Yahoo! Japan",
+      "title": "Free · Upgrade",
+      "tier": "Free",
+      "mb": 100,
+      "shared": false,
+      "source": "https://www.lycorp.co.jp/news/archive/Y/ja/ja20041014_A.pdf",
+      "note": "The Free allowance in Japan grew from 25 MB. Yahoo! Japan announced a gradual rollout into early November. Source in Japanese."
+    },
+    {
+      "id": "jp-premium-before",
+      "date": "2004-10-14",
+      "provider": "Yahoo! Japan",
+      "title": "Premium · Earlier",
+      "tier": "Paid",
+      "mb": 50,
+      "shared": false,
+      "source": "https://www.lycorp.co.jp/news/archive/Y/ja/ja20041014_A.pdf",
+      "note": "The Japanese announcement lists the earlier Premium allowance alongside the new one. The date identifies the release, not the start of the old offer."
+    },
+    {
+      "id": "jp-premium",
+      "date": "2004-10-14",
+      "provider": "Yahoo! Japan",
+      "title": "Premium · Upgrade",
+      "tier": "Paid",
+      "mb": 500,
+      "shared": false,
+      "source": "https://www.lycorp.co.jp/news/archive/Y/ja/ja20041014_A.pdf",
+      "note": "The Premium allowance in Japan grew from 50 MB. Yahoo! Japan announced a gradual rollout into early November. Source in Japanese."
+    },
+    {
+      "id": "jp-bb-before",
+      "date": "2004-10-14",
+      "provider": "Yahoo! Japan",
+      "title": "Broadband · Earlier",
+      "tier": "ISP bundle",
+      "mb": 100,
+      "shared": false,
+      "source": "https://www.lycorp.co.jp/news/archive/Y/ja/ja20041014_A.pdf",
+      "note": "The Japanese announcement lists the earlier Broadband allowance alongside the new one. The date identifies the release, not the start of the old offer."
+    },
+    {
+      "id": "jp-bb",
+      "date": "2004-10-14",
+      "provider": "Yahoo! Japan",
+      "title": "Broadband · Upgrade",
+      "tier": "ISP bundle",
+      "mb": 2000,
+      "shared": false,
+      "source": "https://www.lycorp.co.jp/news/archive/Y/ja/ja20041014_A.pdf",
+      "note": "The Broadband allowance in Japan grew from 100 MB. Yahoo! Japan announced a gradual rollout into early November. Source in Japanese."
+    },
+    {
       "id": "hot-before",
       "date": "2004-06-24",
       "provider": "Hotmail",
@@ -257,6 +356,24 @@
       "source": "https://news.microsoft.com/source/2004/06/24/msn-announces-comprehensive-worldwide-upgrade-to-msn-hotmail/"
     },
     {
+      "id": "jp-attach-before",
+      "title": "Yahoo! Japan · Earlier",
+      "date": "2004-10-14",
+      "amount": 2.2,
+      "unit": "MB",
+      "scope": "Attachment",
+      "source": "https://www.lycorp.co.jp/news/archive/Y/ja/ja20041014_A.pdf"
+    },
+    {
+      "id": "jp-attach-after",
+      "title": "Yahoo! Japan · Upgrade",
+      "date": "2004-10-14",
+      "amount": 10,
+      "unit": "MB",
+      "scope": "Attachment",
+      "source": "https://www.lycorp.co.jp/news/archive/Y/ja/ja20041014_A.pdf"
+    },
+    {
       "id": "fm-guest",
       "date": "2005-03-18",
       "title": "Fastmail · Guest & Member",
@@ -301,5 +418,10 @@
       "scope": "Whole incoming message",
       "source": "https://workspaceupdates.googleblog.com/2017/03/receive-emails-of-up-to-50mb-in-gmail.html"
     }
-  ]
+  ],
+  "roll": {
+    "photos": 24,
+    "photoKB": 250,
+    "extraKB": 2
+  }
 }
