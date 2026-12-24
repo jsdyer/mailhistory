@@ -1,16 +1,24 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "mailhistory",
+  "title": "Mail History",
+  "description": "Compare historic webmail quotas, estimate how many messages would fit and check the attachment limits providers announced.",
+  "category": "media",
+  "tags": [
+    "webmail",
+    "Gmail",
+    "Hotmail",
+    "email",
+    "storage",
+    "attachments",
+    "internet history"
+  ],
+  "icon": "mail",
+  "url": "/mailhistory/",
+  "source": "https://github.com/jsdyer/mailhistory",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "reference",
+    "detail": "Selected historical limits from dated webmail provider announcements. Storage estimates use decimal units, with separate labels for paid and shared space."
   }
 }

@@ -1,40 +1,86 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="orchid">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
+  <title>Compare webmail storage and attachment limits through time · CoolCode</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <meta name="referrer" content="no-referrer">
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a href="https://coolcode.ca/">← CoolCode</a><strong>{{TITLE}}</strong><a href="{{SOURCE_URL}}">Source ↗</a></header>
+<main id="main">
+<section id="compare">
+<div class="lead">
+<div><div class="eyebrow">From the webmail archives · 2004–2021</div>
+<h1>Would your inbox<br>fit in <em>2004?</em></h1>
+<p class="intro">Start with the old Hotmail limit and Gmail’s launch offer. Change the message size, choose a different plan or see how much space your photos would leave for mail.</p>
+{{COMMITMENTS}}</div>
+<svg class="postmark" viewBox="0 0 328 198" aria-hidden="true">
+<g transform="rotate(-9 173 91)" stroke="#203875" stroke-width="3">
+<path d="M51 30H293V178H51Z" fill="#243b83" opacity=".3" stroke="none" transform="translate(5 7)"/>
+<path d="M51 30H293V178H51Z" fill="#fffbee"/>
+<path d="M51 30H293V178H51Z" fill="none" stroke-width="9" stroke="#ed7959" stroke-dasharray="12 15" transform="translate(15 10) scale(.915)"/>
+<path d="M60 38H284V169H60Z" fill="#f8fbff"/><path d="M60 169L169 88L284 169" fill="#fffbec"/>
+<path d="M60 39L171 119L284 39Z" fill="#e2efff"/>
+<circle cx="171" cy="112" r="24" fill="#ffcd6d"/>
+<text x="171" y="122" fill="#1a346f" stroke="none" text-anchor="middle" font-size="33" font-weight="bold">@</text>
+</g>
+<g transform="rotate(11 250 61)" stroke="#294b9e" stroke-width="3" fill="none">
+<circle cx="255" cy="60" r="40"/><circle cx="255" cy="60" r="34"/><path d="M216 47Q199 38 181 47T147 47M216 58Q199 49 181 58T147 58M216 69Q199 60 181 69T147 69"/>
+<text x="255" y="66" text-anchor="middle" font-size="19" font-weight="bold" font-family="monospace" fill="#294b9e" stroke="none">2004</text></g></svg>
+</div>
+<div class="window">
+<div class="bar"><span>Inbox comparison</span><a id="perma" href="#compare">Link to these plans</a></div>
+<div class="inset">
+<div class="tools"><button id="reset">Gmail launch</button><button id="upgrade">Hotmail upgrade</button><button id="shared">Shared Gmail space</button><button id="fast">Fastmail growth</button></div>
+<div class="two">
+<section class="panel"><label>Mailbox A<select id="a"></select></label>
+<h2 id="titlea"></h2><div class="volume" id="valuea"></div>
+<div class="track"><div id="bara"></div></div>
+<div class="estimate" id="estimatea"></div><a id="sourcea" rel="noreferrer" target="_blank"></a>
+<p class="explain" id="notea"></p></section>
+<section class="panel"><label>Mailbox B<select id="b"></select></label>
+<h2 id="titleb"></h2><div class="volume" id="valueb"></div>
+<div class="track"><div id="barb"></div></div>
+<div class="estimate" id="estimateb"></div><a id="sourceb" rel="noreferrer" target="_blank"></a>
+<p class="explain" id="noteb"></p></section>
+</div>
+<div id="summary" role="status"></div>
+<div class="inputs">
+<label>Stored message size in kB<input type="number" id="size" min="0.001" max="1000000000" step="any" value="50"></label>
+<div class="tools"><button data-kb="5">5 kB</button><button data-kb="50">50 kB</button><button data-kb="500">500 kB</button><button data-kb="3000">3 MB</button></div>
+<label id="pool" hidden>Shared space used elsewhere (GB)<input type="number" id="reserve" min="0" max="15" step="any" value="0"></label>
+</div>
+<p class="explain">The longer bar represents the larger available quota. Both bars use the same linear scale. Counts assume identical stored messages in empty mailboxes. A storage estimate cannot establish the maximum size of one email.</p>
+</div></div>
+</section>
+<section id="attachments"><div class="eyebrow">02 / File size</div>
+<h2>Could you attach it?</h2>
+<p class="explain">Try one file against the published thresholds. Some limits apply to attachments while others cover the entire email. The two Gmail rows illustrate why direction matters.</p>
+<div class="inputs"><label>Original file size in MB<input id="file" type="number" value="12" step="any" min="0.000001" max="1000000"></label>
+<label class="check"><input id="encoded" type="checkbox" checked> Estimate Base64 overhead for message limits</label></div>
+<p id="fileStatus" class="explain" role="status"></p>
+<div id="limits"></div>
+<details><summary>How the calculations work</summary>
+<p>Mailbox storage uses 1 GB = 1,000 MB and 1 MB = 1,000 kB. Divide the remaining kB by the assumed stored size of one message and round down. Reserved space applies only to the shared 2013 plan. A 15 GB pool with 7 GB of photos and files leaves 8 GB for mail.</p>
+<p>The 2005 Fastmail announcement explicitly specifies MiB, or 1,048,576 bytes. Other thresholds use decimal MB. We compare raw bytes for attachment limits. For whole messages, Base64 encoding uses four bytes for every three bytes of the file, rounding up to a complete block. The estimate excludes line breaks, mail headers, other attachments and body text. A value under the threshold cannot guarantee delivery.</p>
+</details></section>
+<section id="archive">
+<div class="eyebrow">03 / Provider archive</div><h2>Find a mailbox</h2>
+<p class="explain">Filter historical offers and choose which side to replace. Dates refer to provider posts. Some rows describe an old limit in the same post that announces its replacement.</p>
+<div class="filters"><label>Search names or notes<input type="search" id="query" placeholder="Try Guest or Hotmail" autocomplete="off"></label><label>Provider<select id="provider"></select></label><label>Plan type<select id="tier"></select></label><button id="clear">Clear</button></div>
+<div class="line"><strong id="count" role="status"></strong><button id="csv">Download list ↓</button></div>
+<div id="list"></div>
+</section>
+<!-- common-use-links -->
+<section><h2>About this edition</h2>
+<p class="explain">Reviewed December 23, 2026. This selection captures historical announcements. It does not describe today’s account terms. Availability varied by country, plan and rollout. The file sizes you enter stay in the tab. Page links carry only public plan IDs. Following a source link opens the provider’s website.</p>
+<div class="tools"><a href="./quotas.json">Open the data</a><a href="https://coolcode.ca/webhistory/">Web History</a><a href="https://coolcode.ca/freenet-echo/">FreeNet Echo</a><a href="https://coolcode.ca/internetgraveyard/">Internet Graveyard</a></div></section>
+<noscript>Turn on JavaScript to compare plans or open the data directly.</noscript>
+</main><footer class="site-end"><a href="{{SOURCE_URL}}">View code and methods</a>{{ISSUE_LINK}}</footer></body></html>
